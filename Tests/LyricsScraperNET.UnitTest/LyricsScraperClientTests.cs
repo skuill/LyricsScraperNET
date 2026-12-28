@@ -76,7 +76,6 @@ namespace LyricsScraperNET.UnitTest
             Assert.False(searchResultAsync.Instrumental);
         }
 
-        // If there is NotImplementedException, then the WithLogger method needs to be implemented for the missing provider.
         [Fact]
         public async Task WithLogger_ClientWithAllProviders_ShouldNotThrowException()
         {

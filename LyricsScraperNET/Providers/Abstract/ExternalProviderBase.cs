@@ -164,8 +164,12 @@ namespace LyricsScraperNET.Providers.Abstract
             Options?.Enabled = false;
         }
 
+        /// <summary>
+        /// Does nothing by default. Override to configure logging for this provider.
+        /// </summary>
         public virtual void WithLogger(ILoggerFactory loggerFactory)
-            => throw new NotImplementedException();
+        {
+        }
 
         private sealed class LoadTracker
         {

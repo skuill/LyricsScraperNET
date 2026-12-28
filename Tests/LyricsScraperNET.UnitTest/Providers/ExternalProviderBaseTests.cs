@@ -3,6 +3,7 @@ using LyricsScraperNET.Models.Responses;
 using LyricsScraperNET.Providers.Abstract;
 using LyricsScraperNET.Providers.AZLyrics;
 using LyricsScraperNET.Providers.Models;
+using Microsoft.Extensions.Logging.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -13,6 +14,28 @@ namespace LyricsScraperNET.UnitTest.Providers
 {
     public class ExternalProviderBaseTests
     {
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void WithLogger_ProviderWithoutLoggerOverride_CanBeAddedBeforeOrAfterLogger(bool addProviderFirst)
+        {
+            // Arrange
+            var client = new LyricsScraperClient();
+            var provider = new AsyncOnlyProvider();
+
+            // Act
+            if (addProviderFirst)
+                client.AddProvider(provider);
+
+            client.WithLogger(NullLoggerFactory.Instance);
+
+            if (!addProviderFirst)
+                client.AddProvider(provider);
+
+            // Assert
+            Assert.Same(provider, client[ExternalProviderType.AZLyrics]);
+        }
+
         [Theory]
         [MemberData(nameof(Requests))]
         public void SearchLyric_ProviderWithAsyncOverloadsOnly_ReturnsAsyncResult(SearchRequest searchRequest, string expectedLyric)
